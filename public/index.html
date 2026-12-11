@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TuneVault</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -12,95 +14,73 @@
 </head>
 <body>
 
-<!-- login -->
-<div id="login" class="login hidden">
-  <form id="loginForm" class="login-card" autocomplete="on">
-    <div class="login-logo"><span class="logo-mark"></span><span class="logo-text">Tune<b>Vault</b></span></div>
-    <p class="login-sub">Your music. Your server. Enter the password to continue.</p>
-    <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" autofocus>
-    <button type="submit" class="btn-primary">Unlock</button>
-    <p id="loginErr" class="login-err"></p>
-  </form>
-</div>
+<!-- sign-in, setup, 2FA, reset, invite screens are rendered here -->
+<div id="auth" class="auth hidden"></div>
 
-<!-- profile picker ("Who's listening?") -->
-<div id="profiles" class="profiles hidden">
-  <div class="profiles-inner">
-    <div class="profiles-logo"><span class="logo-mark"></span><span class="logo-text">Tune<b>Vault</b></span></div>
-    <h1 class="profiles-title" id="profilesTitle">Who's listening?</h1>
-    <div id="profileGrid" class="profile-grid"></div>
-    <button id="manageProfilesBtn" class="profiles-manage">Manage profiles</button>
-  </div>
-</div>
-
-<!-- app -->
 <div id="app" class="app hidden">
   <header class="topbar">
-    <button class="icon-btn only-sub" id="backBtn" data-icon="back" title="Back"></button>
-    <a class="brand" href="#/home"><span class="logo-mark"></span><span class="logo-text">Tune<b>Vault</b></span></a>
+    <button class="icon-btn" id="backBtn" data-icon="back" title="Back" aria-label="Back"></button>
+    <a class="brand" href="#/home" aria-label="Home"><span class="logo-mark"></span><span class="logo-text">Tune<b>Vault</b></span></a>
     <nav class="topnav">
       <a href="#/home" data-nav="home">Home</a>
       <a href="#/explore" data-nav="explore">Explore</a>
       <a href="#/library" data-nav="library">Library</a>
     </nav>
     <div class="topbar-spacer"></div>
-    <div class="searchbox" id="searchbox">
+    <label class="searchbox" id="searchbox">
       <span class="searchbox-icon" data-icon="search"></span>
-      <input id="searchInput" type="search" placeholder="Search songs, albums, artists" autocomplete="off">
-    </div>
-    <button class="icon-btn" id="searchBtn" data-icon="search" title="Search"></button>
-    <button class="icon-btn" id="uploadBtn" data-icon="upload" title="Upload music"></button>
-    <button class="topbar-profile" id="profileBtn" title="Profile"><span class="avatar sm" id="tpAvatar"></span></button>
+      <input id="searchInput" type="search" placeholder="Search songs, artists, genres, creators" autocomplete="off">
+    </label>
+    <button class="icon-btn" id="searchBtn" data-icon="search" title="Search" aria-label="Search"></button>
+    <button class="icon-btn" id="uploadBtn" data-icon="upload" title="Upload music" aria-label="Upload music"></button>
+    <button class="topbar-profile" id="profileBtn" title="Account" aria-label="Account menu"><span class="avatar sm" id="tpAvatar"></span></button>
   </header>
+
+  <div id="verifyBanner" class="verify-banner hidden">
+    <span>Please confirm your email address — check your inbox for the link.</span>
+    <button class="link" data-vb-send>Resend</button><button class="icon-btn small" data-vb-close aria-label="Dismiss" data-icon="close"></button>
+  </div>
 
   <main id="view" class="view" tabindex="-1"></main>
 
-  <!-- mini player -->
   <div id="playerbar" class="playerbar hidden">
     <div class="pb-progress"><div id="pbFill"></div></div>
     <div class="pb-main" id="pbMain">
       <img id="pbCover" class="pb-cover" alt="">
-      <div class="pb-meta">
-        <div id="pbTitle" class="pb-title">—</div>
-        <div id="pbArtist" class="pb-artist"></div>
-      </div>
+      <div class="pb-meta"><div id="pbTitle" class="pb-title">—</div><div id="pbArtist" class="pb-artist"></div></div>
       <div class="pb-controls">
-        <button class="icon-btn only-wide" id="pbPrev" data-icon="prev" title="Previous"></button>
-        <button class="icon-btn pb-play" id="pbPlay" data-icon="play" title="Play/Pause"></button>
-        <button class="icon-btn" id="pbNext" data-icon="next" title="Next"></button>
+        <button class="icon-btn only-wide" id="pbPrev" data-icon="prev" title="Previous" aria-label="Previous"></button>
+        <button class="icon-btn pb-play" id="pbPlay" data-icon="play" title="Play/Pause" aria-label="Play or pause"></button>
+        <button class="icon-btn" id="pbNext" data-icon="next" title="Next" aria-label="Next"></button>
       </div>
     </div>
   </div>
 
-  <!-- full screen player -->
   <div id="nowplaying" class="nowplaying hidden">
     <div class="np-top">
-      <button class="icon-btn" id="npClose" data-icon="close" title="Close"></button>
+      <button class="icon-btn" id="npClose" data-icon="chdown" title="Close" aria-label="Close player"></button>
       <div class="np-toptitle">Now playing</div>
-      <button class="icon-btn" id="npMenu" data-icon="more" title="More"></button>
+      <button class="icon-btn" id="npMenu" data-icon="more" title="More" aria-label="More options"></button>
     </div>
     <div class="np-body">
       <div class="np-art-wrap"><img id="npCover" class="np-art" alt=""></div>
       <div class="np-info">
-        <div class="np-titles">
-          <div id="npTitle" class="np-title">—</div>
-          <div id="npArtist" class="np-artist"></div>
-        </div>
+        <div class="np-titles"><div id="npTitle" class="np-title">—</div><div id="npArtist" class="np-artist"></div></div>
         <div class="np-quick">
-          <button class="icon-btn" id="npDownload" data-icon="download" title="Download for offline"></button>
-          <button class="icon-btn" id="npAddPl" data-icon="pladd" title="Add to playlist"></button>
+          <button class="icon-btn" id="npDownload" data-icon="download" title="Download for offline" aria-label="Download"></button>
+          <button class="icon-btn" id="npAddPl" data-icon="pladd" title="Add to playlist" aria-label="Add to playlist"></button>
         </div>
       </div>
       <div class="np-seek">
-        <input id="npSeek" type="range" min="0" max="1000" value="0">
+        <input id="npSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
         <div class="np-times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
       </div>
       <div class="np-controls">
-        <button class="icon-btn" id="npShuffle" data-icon="shuffle" title="Shuffle"></button>
-        <button class="icon-btn np-big" id="npPrev" data-icon="prev" title="Previous"></button>
-        <button class="np-playbtn" id="npPlay" data-icon="play" title="Play/Pause"></button>
-        <button class="icon-btn np-big" id="npNext" data-icon="next" title="Next"></button>
-        <button class="icon-btn" id="npRepeat" data-icon="repeat" title="Repeat"></button>
+        <button class="icon-btn" id="npShuffle" data-icon="shuffle" title="Shuffle" aria-label="Shuffle"></button>
+        <button class="icon-btn np-big" id="npPrev" data-icon="prev" title="Previous" aria-label="Previous"></button>
+        <button class="np-playbtn" id="npPlay" data-icon="play" title="Play/Pause" aria-label="Play or pause"></button>
+        <button class="icon-btn np-big" id="npNext" data-icon="next" title="Next" aria-label="Next"></button>
+        <button class="icon-btn" id="npRepeat" data-icon="repeat" title="Repeat" aria-label="Repeat"></button>
       </div>
     </div>
     <div class="np-tabs">
@@ -121,10 +101,16 @@
 <div id="overlay" class="overlay hidden"></div>
 <div id="sheet" class="sheet hidden"></div>
 <div id="modal" class="modal hidden"></div>
-<div id="toasts" class="toasts"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
 <input id="filePick" type="file" accept="audio/*,.mp3,.m4a,.aac,.flac,.ogg,.opus,.wav,.wma,.aiff" multiple hidden>
 <audio id="audio" preload="metadata"></audio>
 
-<script src="/app.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/mixes.js"></script>
+<script src="/js/views.js"></script>
+<script src="/js/player.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/main.js"></script>
 </body>
 </html>
