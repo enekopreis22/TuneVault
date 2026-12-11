@@ -1,7 +1,7 @@
 {
   "name": "tunevault",
   "version": "1.0.0",
-  "description": "Self-hosted personal music streaming — password-protected web app + installable Android PWA, styled after YouTube Music.",
+  "description": "Self-hosted family music streaming \u2014 accounts with 2FA, admin panel, mixes, installable PWA.",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -13,6 +13,8 @@
   "dependencies": {
     "express": "^4.19.2",
     "multer": "^2.0.1",
-    "music-metadata": "^11.0.0"
+    "music-metadata": "^11.0.0",
+    "nodemailer": "^10.6.6",
+    "qrcode": "^1.5.4"
   }
 }
