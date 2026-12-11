@@ -181,7 +181,7 @@ const Admin = {
           <div><div class="muted">Latest release</div><div class="upd-ver">${esc(u.latest || '—')}</div></div>
           <button class="btn-pill ghost" data-adm="check-update"${running ? ' disabled' : ''}>${icon('refresh')}<span>Check again</span></button></div>
         ${u.error ? `<div class="adm-note warn">${icon('close')}<span>Couldn't reach GitHub: ${esc(u.error)}</span></div>` : ''}
-        ${u.noReleases ? `<div class="adm-note">${icon('refresh')}<span><b>${esc(u.repo)}</b> has no releases yet. Updates appear here once you publish one on GitHub (Releases → Draft a new release, tag like <code>v2.0.1</code>, with a higher version in package.json).</span></div>` : ''}
+        ${u.noReleases ? `<div class="adm-note">${icon('refresh')}<span><b>${esc(u.repo)}</b> has no releases yet. Updates appear here once you publish one on GitHub (Releases → Draft a new release, tag like <code>v1.0.1</code>, with a higher version in package.json).</span></div>` : ''}
         ${!u.error && !u.noReleases && !u.updateAvailable && u.latest ? `<p class="ok-text">${icon('tick')} You're on the latest version.</p>` : ''}
         ${u.updateAvailable ? `<div class="release"><div class="rel-head"><b>${esc(u.name || u.latest)}</b><span class="muted">${u.publishedAt ? 'Released ' + new Date(u.publishedAt).toLocaleDateString() : ''}</span></div>
             ${notes ? `<div class="rel-notes">${esc(notes)}</div>` : ''}

@@ -37,7 +37,7 @@ const Auth = {
   screenSetup() {
     const i = this.info;
     const legacy = i.legacyProfiles || [];
-    this.show(`<h1 class="auth-title">Welcome to TuneVault 2</h1>
+    this.show(`<h1 class="auth-title">Welcome to TuneVault 1.0</h1>
       <p class="auth-sub">TuneVault now uses real accounts — everyone signs in with their own email and password. Create the admin account first; you'll invite the rest of the family afterwards.</p>
       <form data-auth="setup" autocomplete="on" novalidate>
         <label>${i.setupKeyKind === 'password' ? 'Your old TuneVault password' : 'Setup code'}</label>

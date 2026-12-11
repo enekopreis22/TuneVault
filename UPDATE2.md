@@ -21,7 +21,7 @@ playlists and daily mixes.
 
 ---
 
-## Upgrading your VPS from 0.1
+## Upgrading your VPS from an earlier version
 
 Your music, playlists and listening history are kept. A backup of the old database
 is written to `data/library.v1-backup.json` automatically.
@@ -30,7 +30,7 @@ is written to `data/library.v1-backup.json` automatically.
    admin panel can update itself):
    ```bash
    cd /root/tunevault
-   git pull            # after you've pushed 2.0 to GitHub
+   git pull            # after you've pushed 1.0 to GitHub
    npm install --omit=dev
    ```
 2. **Add the new settings to `.env`** — keep your old `PASSWORD=` line for now.
@@ -48,7 +48,7 @@ is written to `data/library.v1-backup.json` automatically.
    Your mail host lists the SMTP server, port and login. Port 465 → `SMTP_SECURE=true`;
    port 587 → `SMTP_SECURE=false`.
 3. `systemctl restart tunevault`
-4. Open your site. You'll see **Welcome to TuneVault 2**: enter your **old password**,
+4. Open your site. You'll see **Welcome to TuneVault 1.0**: enter your **old password**,
    your name, email and a new password, and pick which old profile is yours — its
    playlists move into your account. You're now the admin.
 5. Admin panel → **Overview → Send a test email to me** to check mail works.
@@ -94,9 +94,9 @@ your existing config — TuneVault uses it to mark sign-in cookies as secure.
 
 ## Updating from GitHub
 
-1. Bump `"version"` in `package.json` (e.g. `2.0.1`) and push.
-2. On GitHub: **Releases → Draft a new release**, tag `v2.0.1`, publish.
-3. In TuneVault: **Admin → Updates → Update to v2.0.1**.
+1. Bump `"version"` in `package.json` to the next `1.0.x` patch version (e.g. `1.0.1`) and push.
+2. On GitHub: **Releases → Draft a new release**, tag `v1.0.1`, publish.
+3. In TuneVault: **Admin → Updates → Update to v1.0.1**.
 
 TuneVault downloads the release, copies the current version to `data/backups/`,
 installs the new files (never touching `data/`, `.env` or your music), runs

@@ -1,4 +1,4 @@
-/* TuneVault — self-hosted family music server (v2: accounts, 2FA, admin panel, updater)
+/* TuneVault — self-hosted family music server (v1.0: accounts, 2FA, admin panel, updater)
  * Node >= 18.17. Run:  node server.js
  */
 import express from 'express';
